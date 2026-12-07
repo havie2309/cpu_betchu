@@ -1,4 +1,7 @@
 #pragma once
 
-// Write to file when the game state is changed and when player make actions
-// Read from file (for game review after the game ends)
+#include <stdbool.h>
+#include "engine.h"
+
+bool write_state(char *path, game_state_t *game);
+bool review_game(char *path);

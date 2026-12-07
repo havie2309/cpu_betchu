@@ -1,7 +1,7 @@
-
 #include "engine.h"
 
 /// Rename to game.c
+#include "persist.h"
 
 player_t players[MAX_PLAYERS];
 
@@ -35,3 +35,10 @@ int main() {
     // Game Loop
     // Display game review
 }
+
+
+
+// Read game log after game finished
+// if (!review_game("game_log.txt")) {
+//     fprintf(stderr, "Could not read game log.\n");
+// }

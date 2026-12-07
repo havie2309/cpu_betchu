@@ -5,8 +5,11 @@
 #include "utils.h"
 #include "player.h"
 #include "bots.h"
+#include <time.h>
 
 #define MAX_PLAYERS 6
+// srand((unsigned int)time(NULL)); Goi trong main
+
 
 typedef enum {
     SEAT_EMPTY,    // no one here / busted

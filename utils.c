@@ -1,7 +1,8 @@
 #include "utils.h"
-
 #include <stdio.h>
 #include <time.h>
+#include <stdbool.h>
+
 
 card_t* shuffle_cards() {
     srand(time(NULL));

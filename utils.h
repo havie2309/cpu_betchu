@@ -2,7 +2,7 @@
 
 #define SUITS_COUNT 4
 #define RANKS_COUNT 13
-
+#include <stdbool.h>
 
 typedef enum {
     CLUBS,
@@ -36,9 +36,20 @@ typedef enum {
     FOLD,
     RAISE,
     CHECK,
-    CALL
+    CALL,
+    INVALID
 } decision_t;
 
+typedef struct turn {
+    int chip; 
+    int pot;
+    int to_call;
+    double win_prob;
+    bool check;
+    bool call;
+    bool fold;
+    bool raise
+} turn_t;
 // Return a deck of shuffled cards
 card_t* shuffle_cards();
 
