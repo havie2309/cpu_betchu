@@ -20,7 +20,7 @@ typedef struct {
     card_t cards[2];
     int current_round_bet;
     int total_hand_bet;
-    int status;
+    seat_status_t status;
     bool has_acted;
 } seat_t;
 
@@ -94,4 +94,4 @@ bool is_hand_over(game_state_t* gs);
 bool is_valid_decision(); 
 void apply_decision(); // update state with the new decision
 card_t* get_shared_flipped_cards(game_state_t* gs); // Show the fliped card in a hand
-card_t* get_player_cards(game_state_t* gs)
+card_t* get_player_cards(game_state_t* gs);
