@@ -5,8 +5,11 @@
 #include "utils.h"
 #include "player.h"
 #include "bots.h"
+#include <time.h>
 
 #define MAX_PLAYERS 6
+// srand((unsigned int)time(NULL)); Goi trong main
+
 
 typedef enum {
     PREFLOP,
@@ -81,3 +84,9 @@ void* round_init();
 // +Take a game state: know every cards
 // +Calculate to see who wins
 // +Return who wins or something similar
+
+
+// Write state into new file to review 
+// if (!write_state("game_log.txt", game)) {
+//     fprintf(stderr, "Could not write game log.\n");
+// }

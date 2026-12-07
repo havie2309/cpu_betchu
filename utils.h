@@ -32,5 +32,17 @@ typedef enum {
     FOLD,
     RAISE,
     CHECK,
-    CALL
+    CALL,
+    INVALID
 } decision_t;
+
+typedef struct turn {
+    int chip; 
+    int pot;
+    int to_call;
+    double win_prob;
+    bool check;
+    bool call;
+    bool fold;
+    bool raise
+} turn_t;
