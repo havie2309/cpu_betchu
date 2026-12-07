@@ -1,5 +1,9 @@
 #pragma once
 
+#define SUITS_COUNT 4
+#define RANKS_COUNT 13
+
+
 typedef enum {
     CLUBS,
     DIAMONDS,
@@ -34,3 +38,9 @@ typedef enum {
     CHECK,
     CALL
 } decision_t;
+
+// Return a deck of shuffled cards
+card_t* shuffle_cards();
+
+// Clear card deck
+void clear_cards(card_t* cards_deck);
