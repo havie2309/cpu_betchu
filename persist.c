@@ -30,12 +30,12 @@ bool write_state(char *path, game_state_t *game) {
         }
         fprintf(fp, "%s | Player ID %d | Chips: %d", role, player->id, player->chips);
         if (hand != NULL) {
-            seat_t *seat = &hand->seat[i];
-            fprintf(fp, " | Round bet: %d | Total bet: %d", seat->this_round_bet, seat->total_bet);
-            if (seat->folded) {
+            seat_t *seat = &hand->seats[i].status;
+            fprintf(fp, " | Round bet: %d | Total bet: %d", seat->current_round_bet, seat->total_hand_bet);
+            if (seat->status = SEAT_FOLDED) {
                 fprintf(fp, " | Folded");
             }
-            if (seat->all_in) {
+            if (seat->status = SEAT_ALL_IN) {
                 fprintf(fp, " | All-in");
             }
         }

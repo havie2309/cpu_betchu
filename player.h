@@ -1,6 +1,7 @@
 #pragma once
 
 #include "bots.h"
+#include <stdbool.h>
 
 typedef struct {
     int id;
@@ -12,3 +13,4 @@ typedef struct {
 decision_t valid_decision(char input[], turn_t* turn);
 
 void player_decision(bot_t* bot, turn_t* turn);
+bool is_active(player_t player);
