@@ -1,6 +1,12 @@
 #pragma once
 #include "utils.h"
 
+// Hand categories, weakest to strongest
+enum {
+    HIGH_CARD, ONE_PAIR, TWO_PAIR, THREE_KIND, STRAIGHT,
+    FLUSH, FULL_HOUSE, FOUR_KIND, STRAIGHT_FLUSH
+};
+
 // Function calculate score of 5 hands. Take 5 hands, calculate the total score
 int calculate5(card_t* hands5);
 

@@ -2,6 +2,7 @@
 
 #define SUITS_COUNT 4
 #define RANKS_COUNT 13
+#define RANK_BASE 15 // Ranks run from 2 - 14, so the base is 15
 #include <stdbool.h>
 
 typedef enum {
