@@ -30,11 +30,11 @@ void game_loop() {
 
 int main() {
     // Get user input: name, info, vv
+    // Make and init bots
     // init players
     // init gamestate
     // Game Loop
     // Display game review
-}
 
 
 
