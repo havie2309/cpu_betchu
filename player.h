@@ -13,5 +13,5 @@ typedef struct {
 
 decision_t valid_decision(char input[], turn_t* turn);
 
-void player_decision(bot_t* bot, turn_t* turn); // cho vao UI
+decision_t player_decision(turn_t* turn); // cho vao UI
 bool is_active(player_t player);

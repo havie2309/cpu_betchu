@@ -16,7 +16,7 @@ typedef struct bot {
 bot_t* bot_init(bot_t* bot);
 
 // Function decision handler: make decision for the  bot
-decision_t bot_decision(bot_t* bot, turn_t* turn);
+decision_t bot_decision(bot_t* bot, turn_t* turn); // THEM RAISE BY WHAT AMOUNT
     // Calculate percentage of wins (=  (wins + tie/2) / total) 
     // Calculate the percentage of contribution: bet / bet + total 
     // If probability of wins > contribution -> bet, otherwise fold
