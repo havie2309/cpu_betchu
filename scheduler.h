@@ -1,8 +1,6 @@
 #pragma once
 #include "cal.h"
-#define MAX_SIMULATIONS 100
-
-extern pthread_cond_t cond;
+#include <pthread.h>
 
 // Vy: 3 cai dau
 void ticked_distributor(); 
@@ -14,7 +12,7 @@ void ticked_distributor();
 
 
 // Calculate the winner with calculate 7 on every players
-static whoWins();
+static void whoWins();
 
 void worker();
     // ramdomly choose a ticket from 1-100, pick the bot with that ticker
@@ -28,7 +26,8 @@ void worker();
 
 
 //  Mem 2 cai cuoi
-// Start when the round starts and before players make actions: 1 minute
+// Start when the round starts and before players make actions: 1 minute, 
+// Return an array that holds pointer to the thread
 void start_simulation();
     // pthread_cond_broadcast(&cond), 
     // to wake all sleeping threads at once, and a shared stop flag checked inside each thread's while loop to tell them to exit cleanly.
@@ -36,6 +35,7 @@ void start_simulation();
 
 // Ends when the players start making actions
 void end_simulation();
+
 // How to make worker stop after 1 minute
 // Let workers run for 1 minute (60 seconds)
 //    sleep(60);
@@ -47,5 +47,13 @@ void end_simulation();
 //    pthread_cond_destroy(&cond);
 // You run pthread_cond_broadcast after 1 minute to wake up any worker threads that are 
 // currently asleep inside pthread_cond_wait so they can see that stop is now 1 and exit.
+
+
+
+
+    // pthread_cond_broadcast(&cond), 
+    // to wake all sleeping threads at once, and a shared stop flag checked inside each thread's while loop to tell them to exit cleanly.
+    // lauch threads, give it worker
+
 
 

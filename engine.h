@@ -91,10 +91,24 @@ void post_blinds(game_state_t* gs);
 // Run when the hand is over
 void distribute_pot(game_state_t* gs); 
 
-// Functions to implement
+// Check if round is over
 bool is_round_over(game_state_t* gs); 
+// Check if hand is over
 bool is_hand_over(game_state_t* gs); 
-bool is_valid_decision(); 
-void apply_decision(); // update state with the new decision
-card_t* get_shared_flipped_cards(game_state_t* gs); // Show the fliped card in a hand
-card_t* get_player_cards(game_state_t* gs);
+// Check if a player is allowed to make this decision right now.
+// amount = how much the raise adds on top of the current highest bet.
+// Leave the amount as 0 if decision is not a raise.
+bool is_valid_decision(game_state_t* gs, decision_t decision, int player_id, int amount); 
+// Place a bet
+void place_bet(game_state_t* gs, int player_index, int amount);
+// Update state with the new decision
+void apply_decision(game_state_t* gs, decision_t decision, int amount);
+
+// Count how many shared cards are face up in the current round
+int count_flipped_cards(game_state_t* gs);
+// Return a copy of the face-up shared cards, or NULL before the flop.
+// Use count_flipped_cards for how many. Caller must free it.
+card_t* get_shared_flipped_cards(game_state_t* gs); 
+// Return the 2 cards of a player.
+// Points into the hand: don't free it, and don't use it after clear_hand.
+card_t* get_player_cards(game_state_t* gs, int player_id);
