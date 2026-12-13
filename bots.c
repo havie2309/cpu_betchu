@@ -2,10 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-bot_t* bot_init(bot_t* bot) {
+void bot_init(bot_t* bot) {
     bot->difficulty = 0;
     bot->result_from_simulation = NULL;
-    return bot;
 }
 
 decision_t bot_decision(bot_t* bot, turn_t* turn) {

@@ -13,7 +13,7 @@ typedef struct bot {
 } bot_t;
 
 // Fill a struct bot with emty values
-bot_t* bot_init(bot_t* bot);
+void bot_init(bot_t* bot);
 
 // Function decision handler: make decision for the  bot
 decision_t bot_decision(bot_t* bot, turn_t* turn); // THEM RAISE BY WHAT AMOUNT
