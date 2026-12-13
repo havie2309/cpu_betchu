@@ -1,6 +1,22 @@
 #pragma once
 #include "cal.h"
+#include "bots.h"
+#include "player.h"
+#include "engine.h"
 #include <pthread.h>
+#include "engine.h"
+
+
+typedef struct ticket {
+    player_t* player;
+    int tickets;
+} ticket_t;
+
+typedef struct thread {
+    int start;
+    int end;
+    game_state_t* gs;
+} thread_worker_t;
 
 // Vy: 3 cai dau
 void ticked_distributor(); 
@@ -10,11 +26,10 @@ void ticked_distributor();
     // Assign ticket
     // return array (id, tickets)
 
-
 // Calculate the winner with calculate 7 on every players
-static void whoWins();
+static result_t whoWins(card_t cards[][7], int bot, game_state_t* gs);
 
-void worker();
+void* worker(void* arg);
     // ramdomly choose a ticket from 1-100, pick the bot with that ticker
     // Find the bot's seat: gamestate -> player -> get index -> seat
     // Read bots card form the seat & public card

@@ -17,7 +17,7 @@ bool write_state(char *path, game_state_t *game) {
     fprintf(fp, "\nGame state\n");
     fprintf(fp, "Dealer seat: %d\n", game->dealer);    
     if (hand != NULL) {
-        fprintf(fp, "Round: %d | Pot: %d\n", hand->round, hand->pot);
+        fprintf(fp, "Round: %d | Pot: %d\n", (int)hand->round_status, hand->pot);
     }
 
     for (int i = 0; i < MAX_PLAYERS; i++) {
@@ -30,12 +30,12 @@ bool write_state(char *path, game_state_t *game) {
         }
         fprintf(fp, "%s | Player ID %d | Chips: %d", role, player->id, player->chips);
         if (hand != NULL) {
-            seat_t *seat = &hand->seats[i].status;
+            seat_t *seat = &hand->seats[0];
             fprintf(fp, " | Round bet: %d | Total bet: %d", seat->current_round_bet, seat->total_hand_bet);
-            if (seat->status = SEAT_FOLDED) {
+            if (seat->status == SEAT_FOLDED) {
                 fprintf(fp, " | Folded");
             }
-            if (seat->status = SEAT_ALL_IN) {
+            if (seat->status == SEAT_ALL_IN) {
                 fprintf(fp, " | All-in");
             }
         }

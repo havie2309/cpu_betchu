@@ -49,7 +49,7 @@ typedef struct turn {
     bool check;
     bool call;
     bool fold;
-    bool raise
+    bool raise;
 } turn_t;
 // Return a deck of shuffled cards
 card_t* shuffle_cards();
