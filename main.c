@@ -3,8 +3,10 @@
 /// Rename to game.c
 #include "persist.h"
 #include "bots.h"
-
-player_t players[MAX_PLAYERS];
+#include <stdbool.h>
+#define NUM_HUMAN 1
+#define SMALL_BLIND_AMOUNT 5
+#define BIG_BLIND_AMOUNT 10
 
 void play_one_round(game_state_t* gs) {
     init_round(gs);
@@ -59,11 +61,26 @@ void game_loop(game_state_t* gs) {
         // Check if human quits or runs out of chips -> yes -> break, no -> continue
     }
 }
-
-int main() {
     // Make and init bots
-    // init players
-    // init gamestate
+int main() {
+    player_t players[MAX_PLAYERS];
+    init_player(players, MAX_PLAYERS); // VY VIET
+
+    game_state_t* gs = malloc(sizeof(game_state_t));
+    init_game(gs, players, SMALL_BLIND_AMOUNT, BIG_BLIND_AMOUNT);
+    gs->players[0].is_human = true;
+
+    for (int i=0; i<MAX_PLAYERS - 1; i++) {
+        gs->players[i + 1].is_human = false;
+    }
+
+    for (int i=NUM_HUMAN; i<MAX_PLAYERS; i++) {
+        bot_t* newBot=malloc(sizeof(bot_t));
+        bot_init(newBot);
+        gs->players[i+1].bot = newBot;
+    }
+
+    
     // Game Loop
     // Display game review: persist & ui
 
