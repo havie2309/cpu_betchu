@@ -1,5 +1,6 @@
 #pragma once
 #include "cal.h"
+#include "pthread.h"
 #define MAX_SIMULATIONS 100
 
 extern pthread_cond_t cond;
@@ -14,7 +15,7 @@ void ticked_distributor();
 
 
 // Calculate the winner with calculate 7 on every players
-static whoWins();
+static void whoWins();
 
 void worker();
     // ramdomly choose a ticket from 1-100, pick the bot with that ticker
