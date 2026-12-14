@@ -19,7 +19,7 @@ typedef struct thread {
 } thread_worker_t;
 
 // Vy: 3 cai dau
-void ticked_distributor(); 
+void ticket_distributor(game_state_t* gs); 
     // Get player from game state
     // Take the players that are bots
     // Take bots difficulty

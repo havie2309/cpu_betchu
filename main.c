@@ -3,38 +3,85 @@
 /// Rename to game.c
 #include "persist.h"
 #include "bots.h"
+#include "ui.h"  
+#include "scheduler.h"
 #include <stdbool.h>
+#include <stdlib.h>
+#include <stdio.h>
 #define NUM_HUMAN 1
 #define SMALL_BLIND_AMOUNT 5
 #define BIG_BLIND_AMOUNT 10
+
+// Collect what a player can see and do on their turn
+static turn_t make_turn(game_state_t* gs, int player_id) {
+    round_t* round = gs->hand->round;
+    seat_t* seat = &gs->hand->seats[player_id];
+    int chips = gs->players[player_id].chips;
+    int to_call = round->current_highest_bet - seat->current_round_bet;
+    turn_t turn = {0};
+    turn.chip = chips;
+    turn.pot = gs->hand->pot;
+    turn.to_call = to_call;
+    turn.to_call = to_call;
+    // Just raise when still have chip after raise and still have other players
+    turn.max_raise = 0;
+    if (chips > to_call && count_players_in_round(gs->hand) > 1) {
+        turn.max_raise = chips - to_call;
+    }
+    turn.min_raise = round->min_raise;
+    if (turn.min_raise > turn.max_raise) {
+        turn.min_raise = turn.max_raise;
+    }
+    turn.max_raise = turn.chip - turn.to_call;
+    turn.min_raise = round->min_raise;
+    if (turn.min_raise > turn.max_raise) {
+        turn.min_raise = turn.max_raise;
+    }
+    turn.cards[0] = seat->cards[0];
+    turn.cards[1] = seat->cards[1];
+    turn.num_shared = count_flipped_cards(gs);
+    for (int i = 0; i < turn.num_shared; i++) {
+        turn.shared[i] = gs->hand->shared_cards[i];
+    }
+    return turn; 
+}
 
 void play_one_round(game_state_t* gs) {
     init_round(gs);
     if (gs->hand->round_status == PREFLOP) {
         post_blinds(gs);
     }
+    display_table(gs); 
+    if (!is_round_over(gs)) {
+        ticket_distributor(gs);
+        start_simulation();
+        end_simulation();
+    }
+
     while (!is_round_over(gs)) {
         int player_turn = gs->hand->round->turn;
+        turn_t turn = make_turn(gs, player_turn);
+        decision_t decision;
         if (gs->players[player_turn].is_human) {
-            // Prompt for user input: ui - Vy
-            turn_t* turn;
-            decision_t human_decision = player_decision(turn); // Them return amount 
-            int amount;
-            while(!is_valid_decision(gs, human_decision, player_turn, amount)) {
-                // Ask for user input again - Vy
-            }
-            apply_decision(gs, human_decision, amount);
+            decision = player_decision(&turn);
         } else {
-            turn_t* turn; // Vy lam not
-            int amount; // Vy lam not
-            decision_t bot_d = bot_decision(gs->players[player_turn].bot, turn);
-            if(!is_valid_decision(gs, bot_d, player_turn, amount)) {
-                bot_d = FOLD;
-            }
-            apply_decision(gs, bot_d, amount);
+            decision = bot_decision(gs->players[player_turn].bot, &turn);
         }
-        write_state("game_log.txt", gs); // Log to file: persist
-        
+
+        // Fold if the decision is not allowed
+        if (!is_valid_decision(gs, decision, player_turn, turn.amount)) {
+            decision = FOLD;
+            turn.amount = 0;
+        }
+        apply_decision(gs, decision, turn.amount);
+
+        const char* names[] = {"folds", "raises", "checks", "calls"};
+        printf("Player %d %s", player_turn, names[decision]);
+        if (decision == RAISE) {
+            printf(" by %d", turn.amount);
+        }
+        printf("\n");
+        write_state("game_log.txt", gs); 
     }
     clear_round(gs);
 }
@@ -59,6 +106,9 @@ void game_loop(game_state_t* gs) {
         play_one_hand(gs);
         move_dealer(gs);
         // Check if human quits or runs out of chips -> yes -> break, no -> continue
+        if (feof(stdin) || !is_active(gs->players[0])) {
+            break;
+        }
     }
 }
     // Make and init bots
@@ -70,6 +120,11 @@ int main() {
     init_game(gs, players, SMALL_BLIND_AMOUNT, BIG_BLIND_AMOUNT);
     gs->players[0].is_human = true;
 
+    if (!review_game("game_log.txt")) {
+        fprintf(stderr, "Could not read game log.\n");
+    }
+
+
     for (int i=0; i<MAX_PLAYERS - 1; i++) {
         gs->players[i + 1].is_human = false;
     }
@@ -80,6 +135,11 @@ int main() {
         gs->players[i+1].bot = newBot;
     }
 
+    clear("game_log.txt");
+    game_loop(gs);
+    review_game("game_log.txt");
+    free(gs);
+    return 0;
     
     // Game Loop
     // Display game review: persist & ui

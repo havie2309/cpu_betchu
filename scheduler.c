@@ -12,6 +12,7 @@ atomic_bool stop = false;
 int total_tickets = 0;
 int tickets[MAX_PLAYERS];
 result_t results[MAX_PLAYERS];
+static game_state_t* sim_gs;
 
 pthread_t threads[NUM_WORKER];
 pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
@@ -23,9 +24,12 @@ pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
     // return array (id, tickets)
 void ticket_distributor(game_state_t* gs) {
     total_tickets = 0;
+    sim_gs = gs;
     for (int i = 0; i < MAX_PLAYERS; i++) {
         player_t player = gs->players[i];
         tickets[i] = 0;
+        // Clear the results from the last round
+        results[i] = (result_t){0, 0, 0};
         // Skip human
         if (player.is_human) {
             continue;
@@ -108,13 +112,15 @@ static void generate_cards(card_t cards[][7], int bot, game_state_t* gs) {
 }
 
 void* worker(void* arg) {
-    thread_worker_t* data = (thread_worker_t*)arg;
-    game_state_t* gs = data->gs;
+    (void)arg;
+    game_state_t* gs = sim_gs;
     card_t cards[MAX_PLAYERS][7];
-    for (int j = data->start; j < data->end; j++) {
-        if (atomic_load(&stop)) {
-            break;
-        }
+    // No bot to simulate for
+    if (total_tickets == 0) {
+        return NULL;
+    }
+    // Each worker does its part: 100 / 4 = 25
+    for (int n = 0; n < MAX_SIMULATIONS / NUM_WORKER; n++) {
         // Pick random ticket
         int ticket = rand() % total_tickets;
         int sum = 0;
@@ -131,13 +137,13 @@ void* worker(void* arg) {
                 results[i].total++;
 
                 pthread_mutex_unlock(&lock);
-
                 break;
             }
         }
     }
     return NULL;
 }
+
 
 void start_simulation() {
     atomic_store(&stop, false);

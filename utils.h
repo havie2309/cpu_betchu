@@ -2,7 +2,6 @@
 
 #define SUITS_COUNT 4
 #define RANKS_COUNT 13
-#define RANK_BASE 15 // Ranks run from 2 - 14, so the base is 15
 #include <stdbool.h>
 
 typedef enum {
@@ -45,11 +44,12 @@ typedef struct turn {
     int chip; 
     int pot;
     int to_call;
-    double win_prob;
-    bool check;
-    bool call;
-    bool fold;
-    bool raise;
+    int min_raise;
+    int max_raise;
+    int amount;
+    card_t cards[2];
+    card_t shared[5];
+    int num_shared;
 } turn_t;
 // Return a deck of shuffled cards
 card_t* shuffle_cards();

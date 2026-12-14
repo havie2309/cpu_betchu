@@ -1,5 +1,6 @@
 #include "cal.h"
 #include <stdbool.h>
+#define RANK_BASE 15 
 
 // Takes in a category and the ranks of the 5 cards, turn that into a single integer score
 static int encode(int category, const rank_t ordered_ranks[5]) {

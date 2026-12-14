@@ -8,51 +8,41 @@ void bot_init(bot_t* bot) {
 }
 
 decision_t bot_decision(bot_t* bot, turn_t* turn) {
-    result_t *result = bot->result_from_simulation;
-    int total = bot->result_from_simulation->total;
-    if (bot->result_from_simulation == NULL || total == 0){
+    result_t* result = bot->result_from_simulation;
+    if (result == NULL || result->total == 0) {
         return bot_decision_fallback(turn);
-    } 
-    if (turn->check) {
+    }
+    if (turn->to_call == 0) {
         return CHECK;
     }
     int cost = turn->to_call;
-    if (turn->call){
-        if (cost > turn->chip){
-            // All-in
-            cost = turn->chip;
-        }
-    } 
+    if (cost > turn->chip) {
+        cost = turn->chip;
+    }
 
-    double win_prob = ((result->wins + result->tie) / 2.0) / total;
-    // The total pot after call
+    double win_prob = (result->wins + result->tie / 2.0) / result->total;
     double pot_total = turn->pot + cost;
     double contribution = 0.0;
-    // Caculate the contribution
     if (pot_total > 0.0) {
         contribution = cost / pot_total;
     }
 
     if (win_prob > contribution) {
-        if (turn->raise) {
+        if (turn->max_raise > 0) {
+            turn->amount = turn->min_raise;
             return RAISE;
         }
-        if (turn->call) {
-            return CALL;
-        }
+        return CALL;
     }
-    if (turn->fold){
-        return FOLD;
-    }
-    return bot_decision_fallback(turn);
+    return FOLD;
 }
 
 decision_t bot_decision_fallback(turn_t* turn) {
-    if (turn->check || turn->call) {
-        if (turn->fold && rand() % 2 == 0) {
-            return FOLD;
-        }
-        return turn->check ? CHECK : CALL;
+    if (turn->to_call == 0) {
+        return CHECK;
     }
-    return FOLD;
+    if (rand() % 2 == 0) {
+        return FOLD;
+    }
+    return CALL;
 }

@@ -17,3 +17,5 @@ decision_t player_decision(turn_t* turn); // cho vao UI
 bool is_active(player_t player);
 
 void init_player(player_t* players, int num_player); // THEM PLAYER INIT
+
+int player_raise_amount(int min_raise, int max_raise);
