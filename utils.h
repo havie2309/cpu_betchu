@@ -50,6 +50,7 @@ typedef struct turn {
     card_t cards[2];
     card_t shared[5];
     int num_shared;
+    int num_players;
 } turn_t;
 // Return a deck of shuffled cards
 card_t* shuffle_cards();

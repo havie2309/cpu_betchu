@@ -27,11 +27,8 @@ decision_t bot_decision(bot_t* bot, turn_t* turn) {
         contribution = cost / pot_total;
     }
 
-    if (win_prob > contribution) {
-        if (turn->max_raise > 0) {
-            turn->amount = turn->min_raise;
-            return RAISE;
-        }
+    double fair_share = 1.0/turn->num_players;
+    if (win_prob > contribution || win_prob > fair_share) {
         return CALL;
     }
     return FOLD;

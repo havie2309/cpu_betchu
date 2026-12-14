@@ -6,7 +6,7 @@
 #include <stdlib.h>
 
 #define NUM_WORKER 4
-#define MAX_SIMULATIONS 100
+#define MAX_SIMULATIONS 2000
 
 atomic_bool stop = false;
 int total_tickets = 0;

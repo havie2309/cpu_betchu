@@ -14,7 +14,7 @@ static int encode(int category, const rank_t ordered_ranks[5]) {
 // Detect the categories and sent it into encode, return the encoded value
 int calculate5(card_t* hands5) {
     // Count how many cards are of each ranks (2-14)
-    int count[RANK_BASE];
+    int count[RANK_BASE] = {0};
     // Detect flush while reading the hand
     bool flush = true;    
     for (int i = 0; i < 5; i++) {
@@ -30,8 +30,10 @@ int calculate5(card_t* hands5) {
     int distinct_ranks = 0;
     for (int num = 4; num >= 1; num--) {
         for (int r = ACE; r >= TWO; r--) {
-            if (count[r] == num) ordered_ranks[distinct_ranks] = r;
-            distinct_ranks++;
+            if (count[r] == num){
+                ordered_ranks[distinct_ranks] = r;
+                distinct_ranks++;
+            }
         }
     }
 

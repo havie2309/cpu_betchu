@@ -13,12 +13,14 @@ bool write_state(char *path, game_state_t *game) {
         return false;
     }
         
+    const char* round_names[] = {"Preflop", "Flop", "Turn", "River", "Showdown"};
     hand_t* hand = game->hand;
-    fprintf(fp, "\nGame state\n");
-    fprintf(fp, "Dealer seat: %d\n", game->dealer);    
+    fprintf(fp, "----------------------------------------\n");          // separator
+    fprintf(fp, "Dealer: Player %d", game->dealer);
     if (hand != NULL) {
-        fprintf(fp, "Round: %d | Pot: %d\n", (int)hand->round_status, hand->pot);
+        fprintf(fp, " | Round: %s | Pot: %d", round_names[hand->round_status], hand->pot);
     }
+    fprintf(fp, "\n");
 
     for (int i = 0; i < MAX_PLAYERS; i++) {
         player_t *player = &game->players[i];
@@ -28,9 +30,9 @@ bool write_state(char *path, game_state_t *game) {
         } else {
             role = "Bot";
         }
-        fprintf(fp, "%s | Player ID %d | Chips: %d", role, player->id, player->chips);
+        fprintf(fp, "  %s | Player %d | Chips: %d", role, player->id, player->chips);
         if (hand != NULL) {
-            seat_t *seat = &hand->seats[0];
+            seat_t *seat = &hand->seats[i]; 
             fprintf(fp, " | Round bet: %d | Total bet: %d", seat->current_round_bet, seat->total_hand_bet);
             if (seat->status == SEAT_FOLDED) {
                 fprintf(fp, " | Folded");
@@ -39,6 +41,7 @@ bool write_state(char *path, game_state_t *game) {
                 fprintf(fp, " | All-in");
             }
         }
+        fprintf(fp, "\n");
     }
     if (fclose(fp) != 0) {
         return false;
@@ -53,10 +56,12 @@ bool review_game(char *path) {
         return false;
     }
 
+    printf("\n================ GAME REVIEW ================\n");
     char line[128];
     while (fgets(line, sizeof line, fp) != NULL) {
         printf("%s", line);
     }
+    printf("============== END OF REVIEW ================\n");
 
     if (fclose(fp) != 0) {
         return false;

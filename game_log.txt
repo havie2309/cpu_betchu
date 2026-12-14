@@ -1,0 +1,40 @@
+----------------------------------------
+Dealer: Player 0 | Round: Preflop | Pot: 40
+  You | Player 0 | Chips: 90 | Round bet: 10 | Total bet: 10
+  Bot | Player 1 | Chips: 90 | Round bet: 10 | Total bet: 10
+  Bot | Player 2 | Chips: 90 | Round bet: 10 | Total bet: 10
+  Bot | Player 3 | Chips: 90 | Round bet: 10 | Total bet: 10
+  Bot | Player 4 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+  Bot | Player 5 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+----------------------------------------
+Dealer: Player 0 | Round: Flop | Pot: 40
+  You | Player 0 | Chips: 90 | Round bet: 0 | Total bet: 10
+  Bot | Player 1 | Chips: 90 | Round bet: 0 | Total bet: 10
+  Bot | Player 2 | Chips: 90 | Round bet: 0 | Total bet: 10
+  Bot | Player 3 | Chips: 90 | Round bet: 0 | Total bet: 10
+  Bot | Player 4 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+  Bot | Player 5 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+----------------------------------------
+Dealer: Player 0 | Round: Turn | Pot: 70
+  You | Player 0 | Chips: 80 | Round bet: 10 | Total bet: 20
+  Bot | Player 1 | Chips: 80 | Round bet: 10 | Total bet: 20
+  Bot | Player 2 | Chips: 80 | Round bet: 10 | Total bet: 20
+  Bot | Player 3 | Chips: 90 | Round bet: 0 | Total bet: 10 | Folded
+  Bot | Player 4 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+  Bot | Player 5 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+----------------------------------------
+Dealer: Player 0 | Round: River | Pot: 70
+  You | Player 0 | Chips: 80 | Round bet: 0 | Total bet: 20
+  Bot | Player 1 | Chips: 80 | Round bet: 0 | Total bet: 20
+  Bot | Player 2 | Chips: 80 | Round bet: 0 | Total bet: 20
+  Bot | Player 3 | Chips: 90 | Round bet: 0 | Total bet: 10 | Folded
+  Bot | Player 4 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+  Bot | Player 5 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+----------------------------------------
+Dealer: Player 0 | Round: Showdown | Pot: 0
+  You | Player 0 | Chips: 80 | Round bet: 0 | Total bet: 20
+  Bot | Player 1 | Chips: 150 | Round bet: 0 | Total bet: 20
+  Bot | Player 2 | Chips: 80 | Round bet: 0 | Total bet: 20
+  Bot | Player 3 | Chips: 90 | Round bet: 0 | Total bet: 10 | Folded
+  Bot | Player 4 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded
+  Bot | Player 5 | Chips: 100 | Round bet: 0 | Total bet: 0 | Folded

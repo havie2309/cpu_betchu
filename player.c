@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#define STARTING_CHIPS 1000
+#define STARTING_CHIPS 100
 
 
 bool is_active(player_t player) {
