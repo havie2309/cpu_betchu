@@ -8,6 +8,7 @@
 #include <stdbool.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include <unistd.h>
 #define NUM_HUMAN 1
 #define SMALL_BLIND_AMOUNT 5
 #define BIG_BLIND_AMOUNT 10
@@ -56,6 +57,7 @@ void play_one_round(game_state_t* gs) {
     if (!is_round_over(gs)) {
         ticket_distributor(gs);
         start_simulation();
+        usleep(500000);   // 0.5 s of thinking
         end_simulation();
     }
 
