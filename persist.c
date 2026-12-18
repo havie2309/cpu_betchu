@@ -1,10 +1,8 @@
 #include "persist.h"
 #include <stdio.h>
 
-// Write to file when the game state is changed
-// Read from file (for game review after the game ends)
 
-// Add all player state
+// Add all player state to a file specified by path
 bool write_state(char *path, game_state_t *game) {
     FILE *fp = fopen(path, "a");
 
@@ -49,7 +47,7 @@ bool write_state(char *path, game_state_t *game) {
     return true;
 }
 
-// Read the history
+// Read the the logs and display
 bool review_game(char *path) {
     FILE *fp = fopen(path, "r");
     if (fp == NULL) {
@@ -69,7 +67,7 @@ bool review_game(char *path) {
     return true;
 }
 
-// Clear the old history before add new
+// Clear the file
 bool clear(char *path) {
     FILE *fp = fopen(path, "w");
     if (fp == NULL) {

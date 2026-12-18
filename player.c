@@ -101,7 +101,7 @@ decision_t player_decision(turn_t* turn) {
         print_card(turn->shared[i]);
     }
     printf("\n");
-
+    // Ask repeatedly until the player provides a valid decision
     while (true) {
         printf("Your chips: %d | Pot: %d | To call: %d\n", turn->chip, turn->pot, turn ->to_call);
         printf("Choose an action (k c r f): ");

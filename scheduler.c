@@ -17,11 +17,6 @@ static game_state_t* sim_gs;
 pthread_t threads[NUM_WORKER];
 pthread_mutex_t lock = PTHREAD_MUTEX_INITIALIZER;
 
-    // Get player from game state
-    // Take the players that are bots
-    // Take bots difficulty
-    // Assign ticket
-    // return array (id, tickets)
 void ticket_distributor(game_state_t* gs) {
     total_tickets = 0;
     sim_gs = gs;
@@ -70,9 +65,11 @@ static result_t whoWins(card_t cards[][7], int bot, game_state_t* gs) {
     return (result_t){1, 0, 1};
 }
 
+// Generate a random card
 static card_t random_card(bool used[][15]) {
     card_t card;
     do {
+        // Repeat if the card is used
         card.suit = rand() % 4;
         card.rank = rand() % 13 + 2;
     } while (used[card.suit][card.rank]);
@@ -80,6 +77,7 @@ static card_t random_card(bool used[][15]) {
     return card;
 }
 
+// Generate different situations
 static void generate_cards(card_t cards[][7], int bot, game_state_t* gs) {
     hand_t* hand = gs->hand;
     bool used[4][15] = {false};
@@ -97,7 +95,7 @@ static void generate_cards(card_t cards[][7], int bot, game_state_t* gs) {
         card_t card = cards[bot][i];
         used[card.suit][card.rank] = true;
     }
-    // Gen other player cards
+    // Guess other player cards
     for (int i = 0; i < MAX_PLAYERS; i++) {
         if (i == bot) {
             continue;
@@ -149,7 +147,6 @@ void start_simulation() {
     atomic_store(&stop, false);
     for (int i=0; i<NUM_WORKER; i++) {
         pthread_t id;
-        // NEED TO ADD ARGUMENTS FOR WORKER
         if (pthread_create(&id, NULL, worker, NULL) != 0) {
             perror("pthread_create");
             return;

@@ -6,7 +6,6 @@
 #include <stdlib.h>
 #include <limits.h>
 
-/// Rename to state.c
 
 void init_game(game_state_t* gs, player_t* players, int small_blind_amount, int big_blind_amount) {
     gs->players = players;
@@ -19,6 +18,7 @@ void init_game(game_state_t* gs, player_t* players, int small_blind_amount, int 
 static int get_next_active_player(int current_player, player_t* players){
     int holder = current_player;
     int next_active = holder;
+    // Continue until it reaches an active player or it loops one whole round
     while(true) {
         holder = (holder + 1) % MAX_PLAYERS;
         if (holder == current_player) {
@@ -52,6 +52,7 @@ void move_dealer(game_state_t* gs) {
 
 bool is_game_over(game_state_t* gs) {
     int active_count = 0;
+    // Count the number of active players
     for(int i=0; i< MAX_PLAYERS; i++) {
         if (is_active(gs->players[i])) {
             active_count ++;
@@ -60,6 +61,7 @@ bool is_game_over(game_state_t* gs) {
     return active_count <= 1;
 }
 
+// Actionable seat does not include fold or all in
 static int get_next_actionable_seat(int current, seat_t* seats) {
     for (int i = 1; i <= MAX_PLAYERS; i++) {
         int next = (current + i) % MAX_PLAYERS;
@@ -75,6 +77,7 @@ void init_round(game_state_t* gs) {
     round_t* new_round = malloc(sizeof(round_t));
     new_round->min_raise = gs->big_blind_amount;
     if(gs->hand->round_status == PREFLOP) {
+        // Handle preflop differently
         new_round->turn = -1;
         new_round->current_highest_bet = gs->big_blind_amount;
     } else {
@@ -98,12 +101,14 @@ void init_hand(game_state_t* gs) {
     hand_t* new_hand = malloc(sizeof(hand_t));
     new_hand->cards_deck = shuffle_cards();
     int top_of_deck = 0;
+    // Get the 5 community cards
     for (int i=0; i< 5; i++) {
         new_hand->shared_cards[i] = new_hand->cards_deck[top_of_deck];
         top_of_deck++;
     }
     // Initialise the seats
     for(int i=0; i<MAX_PLAYERS; i++) {
+        // Get 2 cards for each seat
         for (int j=0; j<2; j++) {
             new_hand->seats[i].cards[j] = new_hand->cards_deck[top_of_deck];
             top_of_deck++;
@@ -147,7 +152,7 @@ int count_players_in_hand(const hand_t* hand) {
     return count;
 }
 
-// Count players who can perform betting actions.
+// Count players who can perform betting actions, does not include all-in.
 int count_players_in_round(const hand_t* hand) {
     int count = 0;
     for (int i = 0; i < MAX_PLAYERS; i++) {
@@ -158,7 +163,7 @@ int count_players_in_round(const hand_t* hand) {
     return count;
 }
 
-
+// Move the money from player's chips to pot
 void place_bet(game_state_t* gs, int player_index, int amount) {
     player_t* player = &gs->players[player_index];
     seat_t* seat = &gs->hand->seats[player_index];
@@ -224,11 +229,14 @@ static void distribute_to_last_player(game_state_t* gs) {
 static void distribute_layer(game_state_t* gs, int pot, const bool eligible[], const int score[]) {
     // Find the best score and how many players share it
     int best = -1;
+    // Count the number of winners
     int winners = 0;
     for (int i = 0; i < MAX_PLAYERS; i++) {
+        // Skip if not eligible
         if (!eligible[i]) {
             continue;
         }
+        // Reset the best and winners count if there is a better score
         if (score[i] > best) {
             best = score[i];
             winners = 1;
@@ -247,6 +255,7 @@ static void distribute_layer(game_state_t* gs, int pot, const bool eligible[], c
         int i = (gs->dealer + k) % MAX_PLAYERS;
         if (eligible[i] && score[i] == best) {
             int bonus = 0;
+            // Bonus if the pot doesn't distribute evenly
             if (odd > 0) {
                 bonus = 1;
                 odd--;
@@ -261,12 +270,13 @@ static void distribute_showdown(game_state_t* gs) {
     hand_t* hand = gs->hand;
     int contribution[MAX_PLAYERS];
     int score[MAX_PLAYERS]; // -1 = folded / empty
-
+    // Get the contribution and score of each player
     for (int i = 0; i < MAX_PLAYERS; i++) {
         contribution[i] = hand->seats[i].total_hand_bet;
         score[i] = evaluate_seat(&hand->seats[i], hand->shared_cards);
     }
 
+    // Calculate and distribute each layer
     while (true) {
         // Get the lowest level: smallest contribution of a live player
         int level = INT_MAX;
@@ -424,15 +434,15 @@ bool is_valid_decision(game_state_t* gs, decision_t decision, int player_id, int
     }
 }
 
-// Apply the decision of the player whose turn it is, then move the turn on.
+// Apply the decision of the player whose turn it is, then move the turn to the next person.
 // amount = how much the raise adds on top of the current highest bet.
 // Leave the amount as 0 if decision is not a raise.
-// Does nothing if the decision is invalid.
 void apply_decision(game_state_t* gs, decision_t decision, int amount) {
     hand_t* hand = gs->hand;
     round_t* round = hand->round;
     int player_id = round->turn;
 
+    // Does nothing if the decision is invalid.
     if (!is_valid_decision(gs, decision, player_id, amount)) {
         return;
     }
@@ -475,7 +485,7 @@ int count_flipped_cards(game_state_t* gs) {
 }
 
 // Return a copy of the face-up shared cards, or NULL before the flop.
-// Use count_flipped_cards for how many. Caller must free it.
+// Use count_flipped_cards for how many. Caller must free the returned card_t*.
 card_t* get_shared_flipped_cards(game_state_t* gs) {
     int flipped = count_flipped_cards(gs);
     if (flipped == 0) {
@@ -490,7 +500,7 @@ card_t* get_shared_flipped_cards(game_state_t* gs) {
 }
 
 // Return the 2 cards of a player.
-// Points into the hand: don't free it, and don't use it after clear_hand.
+// the card_t* points into the hand: don't free it, and don't use it after clear_hand.
 card_t* get_player_cards(game_state_t* gs, int player_id) {
     if (player_id < 0 || player_id >= MAX_PLAYERS) {
         return NULL;

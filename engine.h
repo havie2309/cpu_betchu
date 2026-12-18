@@ -8,17 +8,16 @@
 #include <time.h>
 
 #define MAX_PLAYERS 6
-// srand((unsigned int)time(NULL)); Goi trong main
 
 
 typedef enum {
-    SEAT_EMPTY,    // no one here / busted
-    SEAT_ACTIVE,   // still in the hand
+    SEAT_EMPTY,    // No one is here
+    SEAT_ACTIVE,   // still in the hand, not folded or all in
     SEAT_FOLDED,
     SEAT_ALL_IN
 } seat_status_t;
 
-// Player info in the game
+// Store a player's info in the game
 typedef struct {
     card_t cards[2];
     int current_round_bet;
@@ -52,10 +51,10 @@ typedef struct {
 
 typedef struct game_state {
     player_t* players;
-    int dealer; // first player
+    int dealer; // starts at first player
     int small_blind_amount; 
     int big_blind_amount;
-    hand_t* hand; // Deal in progress
+    hand_t* hand; 
 } game_state_t;
 
 
@@ -64,7 +63,7 @@ typedef struct game_state {
 // Initialize a game with the specified players
 void init_game(game_state_t* gs, player_t* players, int small_blind_amount, int big_blind_amount);
 
-// Check if game is over: one one person left have money, others are all brankrupt. Call between hands, not in the middle of a hand.
+// Check if game is over: one one person left have money, others are all brankrupt. 
 bool is_game_over(game_state_t* gs);
 
 // Move the dealer to the next person
@@ -85,7 +84,7 @@ int count_players_in_hand(const hand_t* hand);
 // Count active players in hand
 int count_players_in_round(const hand_t* hand);
 
-// Take the money out of blinds chips and put in the pot & change related state. Call at the start of hand.
+// Take the money out of blinds' chips and put in the pot & change related state. Call at the start of hand.
 void post_blinds(game_state_t* gs);
 
 // Run when the hand is over
@@ -107,8 +106,8 @@ void apply_decision(game_state_t* gs, decision_t decision, int amount);
 // Count how many shared cards are face up in the current round
 int count_flipped_cards(game_state_t* gs);
 // Return a copy of the face-up shared cards, or NULL before the flop.
-// Use count_flipped_cards for how many. Caller must free it.
+// Use count_flipped_cards for how many. Caller must free the returned card_t*.
 card_t* get_shared_flipped_cards(game_state_t* gs); 
 // Return the 2 cards of a player.
-// Points into the hand: don't free it, and don't use it after clear_hand.
+// the card_t* points into the hand: don't free it, and don't use it after clear_hand.
 card_t* get_player_cards(game_state_t* gs, int player_id);

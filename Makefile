@@ -15,4 +15,5 @@ betchu: $(SRCS) $(HDRS)
 zip:
 	@echo "Generating betchu.zip file to submit to Gradescope..."
 	@zip -q -r betchu.zip . -x .git/\* .vscode/\* .clang-format .gitignore betchu
+	@zip -q betchu.zip $(SRCS) $(HDRS) Makefile
 	@echo "Done. Please upload betchu.zip to Gradescope."

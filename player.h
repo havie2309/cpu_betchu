@@ -11,11 +11,13 @@ typedef struct {
     bot_t* bot;            // NULL for the human (replaces void* something)
 } player_t;
 
+// Check if the human input is valid, if not then ask again
 decision_t valid_decision(char input[], turn_t* turn);
-
-decision_t player_decision(turn_t* turn); // cho vao UI
+// Ask for human input and return a corresponding decision 
+decision_t player_decision(turn_t* turn); 
+// Check if player is active
 bool is_active(player_t player);
-
-void init_player(player_t* players, int num_player); // THEM PLAYER INIT
-
+// Init an array of players with num_player players
+void init_player(player_t* players, int num_player); 
+// Ask for the raise amount and return that number, ask again if input is invalid
 int player_raise_amount(int min_raise, int max_raise);

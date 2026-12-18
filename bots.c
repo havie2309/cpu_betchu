@@ -19,7 +19,7 @@ decision_t bot_decision(bot_t* bot, turn_t* turn) {
     if (cost > turn->chip) {
         cost = turn->chip;
     }
-
+    // Calculate the contribution and fair share, compare with the probability of winning to decide
     double win_prob = (result->wins + result->tie / 2.0) / result->total;
     double pot_total = turn->pot + cost;
     double contribution = 0.0;

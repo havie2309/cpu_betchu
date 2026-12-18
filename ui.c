@@ -14,6 +14,7 @@ static void display_card(card_t card) {
 }
 
 void display_move(int player_id, decision_t move, int amount) {
+    // Print out the player's decision
     if (move == FOLD) {
         printf("Player %d folds\n", player_id);
     } else if (move == CHECK) {
@@ -29,6 +30,7 @@ void display_table(game_state_t* gs) {
     hand_t* hand = gs->hand;
     printf("\n===== Pot: %d | Round: %d =====\n", hand->pot, gs->hand->round_status);
     printf("Table: ");
+    // Display only the flipped cards
     for (int i = 0; i < count_flipped_cards(gs); i++) {
         display_card(hand->shared_cards[i]);
     }
@@ -37,7 +39,7 @@ void display_table(game_state_t* gs) {
     // Only show the other players' cards at showdown
     bool showdown = hand->round_status >= SHOWDOWN && count_players_in_hand(hand) > 1;
 
-
+    // Display each player's chip and if they folded
     for (int i = 0; i < MAX_PLAYERS; i++) {
         seat_t* seat = &hand->seats[i];
         if (seat->status == SEAT_EMPTY) {
@@ -135,7 +137,7 @@ void display_end_hand(game_state_t* gs, const int chips_before[]) {
         display_card(hand->shared_cards[i]);
     }
     printf("\n");
-
+    // Print out each player's info
     for (int i = 0; i < MAX_PLAYERS; i++) {
         seat_t* seat = &hand->seats[i];
         if (seat->status == SEAT_EMPTY) {

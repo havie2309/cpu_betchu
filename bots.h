@@ -15,12 +15,8 @@ typedef struct bot {
 // Fill a struct bot with emty values
 void bot_init(bot_t* bot);
 
-// Function decision handler: make decision for the  bot
-decision_t bot_decision(bot_t* bot, turn_t* turn); // THEM RAISE BY WHAT AMOUNT
-    // Calculate percentage of wins (=  (wins + tie/2) / total) 
-    // Calculate the percentage of contribution: bet / bet + total 
-    // If probability of wins > contribution -> bet, otherwise fold
-
+// Make decision for the bot using the results from simulations
+decision_t bot_decision(bot_t* bot, turn_t* turn); 
 
 // A fall back if the bot cant make a proper decision
 decision_t bot_decision_fallback(turn_t* turn);
