@@ -37,8 +37,8 @@ void init_player(player_t* players, int num_player) {
 
 static void print_card(card_t card) {
     const char* ranks[] = {"?", "?", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"};
-    const char suits[] = {'C', 'D', 'H', 'S'};
-    printf("[%s-%c] ", ranks[card.rank], suits[card.suit]);
+    const char* suits[] = {"♣", "♦", "♥", "♠"};
+    printf("[%s %s] ", ranks[card.rank], suits[card.suit]);
 }
 
 static void skip_line(const char input[]) {
@@ -108,6 +108,7 @@ decision_t player_decision(turn_t* turn) {
         if (fgets(input, sizeof input, stdin) == NULL) {
             return turn->to_call == 0 ? CHECK : FOLD;
         }
+        skip_line(input);
         decision_t decision = valid_decision(input, turn);
         if (decision == RAISE) {
             turn->amount = raise_amount(turn);
@@ -119,8 +120,6 @@ decision_t player_decision(turn_t* turn) {
         if (decision != INVALID) {
             return decision;
         }
-
-        skip_line(input);
         printf("Invalid input. Type again.\n");
     }
 }

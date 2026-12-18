@@ -23,18 +23,12 @@ static turn_t make_turn(game_state_t* gs, int player_id) {
     turn.chip = chips;
     turn.pot = gs->hand->pot;
     turn.to_call = to_call;
-    turn.to_call = to_call;
     // Just raise when still have chip after raise and still have other players
     turn.max_raise = 0;
     turn.num_players = count_players_in_hand(gs->hand);
     if (chips > to_call && count_players_in_round(gs->hand) > 1) {
         turn.max_raise = chips - to_call;
     }
-    turn.min_raise = round->min_raise;
-    if (turn.min_raise > turn.max_raise) {
-        turn.min_raise = turn.max_raise;
-    }
-    turn.max_raise = turn.chip - turn.to_call;
     turn.min_raise = round->min_raise;
     if (turn.min_raise > turn.max_raise) {
         turn.min_raise = turn.max_raise;

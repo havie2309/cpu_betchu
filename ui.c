@@ -9,8 +9,8 @@
 
 static void display_card(card_t card) {
     const char* ranks[] = {"?", "?", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"};
-    const char suits[] = {'C', 'D', 'H', 'S'};
-    printf("[%s-%c] ", ranks[card.rank], suits[card.suit]);
+    const char* suits[] = {"♣", "♦", "♥", "♠"};
+    printf("[%s %s] ", ranks[card.rank], suits[card.suit]);
 }
 
 void display_move(int player_id, decision_t move, int amount) {
